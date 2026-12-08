@@ -21,29 +21,3 @@ export const CHUNKS: {text: string; scene: number}[] = [
   {text: 'Saca primero ese desglose', scene: 6},
   {text: 'y envíaselo a quien sea dueño de ese paso.', scene: 6},
 ];
-
-export type Scene = {
-  data: number[]; // "este anuncio", 5 puntos: impresiones, clics, carrito, checkout, compra
-  red: number | null; // segmento resaltado en rojo
-  circle: number | null; // punto rodeado
-  ctr: boolean;
-  check: boolean; // check dibujado sobre el tramo sano
-  arrows: boolean;
-  underline: number[]; // 0 Creativo, 1 Página, 2 Oferta
-  notes: string[]; // notas que aparecen en esta escena (se acumulan)
-  cam: {s: number; cx: number; cy: number}; // cámara virtual
-};
-
-export const OTHERS = [100, 62, 38, 28, 24];
-const BASE = [100, 62, 40, 30, 25];
-const N = {circle: null, ctr: false, check: false, arrows: false, underline: [] as number[], notes: [] as string[]};
-
-export const SCENES: Scene[] = [
-  {...N, data: [100, 20, 14, 10, 8], red: 0, cam: {s: 1.35, cx: 400, cy: 905}},
-  {...N, data: BASE, red: null, cam: {s: 1.0, cx: 540, cy: 960}},
-  {...N, data: [100, 20, 14, 10, 8], red: 0, circle: 1, underline: [0], notes: ['no hicieron clic'], cam: {s: 1.35, cx: 400, cy: 905}},
-  {...N, data: [100, 62, 20, 15, 12], red: 1, circle: 2, check: true, underline: [1], notes: ['no era lo que prometía el anuncio'], cam: {s: 1.35, cx: 560, cy: 905}},
-  {...N, data: [100, 90, 22, 17, 13], red: 1, circle: 1, ctr: true, underline: [0], notes: ['clics por curiosidad'], cam: {s: 1.45, cx: 420, cy: 880}},
-  {...N, data: [100, 62, 42, 12, 10], red: 2, circle: 3, underline: [2], notes: ['sorpresa de precio'], cam: {s: 1.35, cx: 720, cy: 905}},
-  {...N, data: BASE, red: null, arrows: true, underline: [0, 1, 2], cam: {s: 1.0, cx: 540, cy: 960}},
-];
